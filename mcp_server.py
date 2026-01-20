@@ -1129,7 +1129,11 @@ async def cleanup():
     logger.info("所有客户端已清理。")
 
 
-async def main():
+def main():
+    """同步入口函数，用于命令行调用"""
+    asyncio.run(_async_main())
+
+async def _async_main():
     """主函数，包含启动服务器和清理资源。"""
     try:
         async with stdio_server() as (read_stream, write_stream):
@@ -1151,4 +1155,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
